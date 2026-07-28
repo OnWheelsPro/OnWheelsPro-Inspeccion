@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hojas de Inspección - OnWheelsPro</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 0;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 12px 20px;
+            border: none;
+            background: #d4e6f1;
+            color: #1a5276;
+            cursor: pointer;
+            border-radius: 10px 10px 0 0;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .tab-btn.activo {
+            background: #1a5276;
+            color: white;
+        }
+        .tab-contenido {
+            display: none;
+            background: white;
+            border-radius: 0 12px 12px 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .tab-contenido.activo {
+            display: block;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1a5276;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            color: #1a5276;
+            margin: 0;
+            font-size: 24px;
+        }
+        .header .logo {
+            font-weight: bold;
+            font-size: 16px;
+            color: #2e86c1;
+            margin-top: 3px;
+        }
+        .datos-vehiculo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #eaf2f8;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #2e86c1;
+        }
+        .datos-vehiculo label {
+            font-weight: bold;
+            font-size: 12px;
+            color: #1a5276;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            flex: 1;
+            min-width: 120px;
+        }
+        .datos-vehiculo input,
+        .datos-vehiculo select {
+            padding: 7px 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 13px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+        th {
+            background: #1a5276;
+            color: white;
+            padding: 10px 8px;
+            text-align: center;
+            font-size: 13px;
+        }
+        th:first-child {
+            text-align: left;
+            width: 42%;
+        }
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: center;
+            vertical-align: middle;
+        }
+        td:first-child {
+            text-align: left;
+            font-weight: 500;
+        }
+        .semaforo {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+        }
+        .semaforo-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid #ccc;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .semaforo-btn.verde.seleccionado {
+            background: #27ae60;
+            border-color: #1e8449;
+            color: white;
+            box-shadow: 0 0 6px rgba(39,174,96,0.5);
+        }
+        .semaforo-btn.amarillo.seleccionado {
+            background: #f39c12;
+            border-color: #d68910;
+            color: white;
+            box-shadow: 0 0 6px rgba(243,156,18,0.5);
+        }
+        .semaforo-btn.rojo.seleccionado {
+            background: #e74c3c;
+            border-color: #c0392b;
+            color: white;
+            box-shadow: 0 0 6px rgba(231,76,60,0.5);
+        }
+        .semaforo-btn:hover {
+            transform: scale(1.1);
+        }
+        td input[type="text"] {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            text-align: center;
+        }
+        .comentarios-finales {
+            margin-top: 18px;
+        }
+        .comentarios-finales label {
+            font-weight: bold;
+            color: #1a5276;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+        .comentarios-finales textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 13px;
+            resize: vertical;
+            min-height: 80px;
+        }
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 13px;
+        }
+        .footer strong {
+            color: #1a5276;
+        }
+        .botones {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-pdf {
+            background: #2e86c1;
+            color: white;
+        }
+        .btn-pdf:hover {
+            background: #1a5276;
+        }
+        .btn-reset {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-reset:hover {
+            background: #c0392b;
+        }
+        @media print {
+            body {
+                background: white;
+            }
+            .tab-contenido {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .botones,
+            .tabs {
+                display: none;
+            }
+            .datos-vehiculo {
+                background: white;
+                border: 1px solid #ccc;
+            }
+            .semaforo-btn {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PESTAÑAS -->
+    <div class="tabs">
+        <button class="tab-btn activo" onclick="cambiarTab('basica')">🔍 Básica (6 pts)</button>
+        <button class="tab-btn" onclick="cambiarTab('intermedia')">🔧 Intermedia (16 pts)</button>
+        <button class="tab-btn" onclick="cambiarTab('completa')">🧰 Completa (27 pts)</button>
+    </div>
+
+    <!-- ==================== TAB 1: BÁSICA (6 PUNTOS) ==================== -->
+    <div id="tab-basica" class="tab-contenido activo">
+        <div class="header">
+            <h1>🔍 INSPECCIÓN BÁSICA</h1>
+            <div class="logo">🛠️ OnWheelsPro</div>
+        </div>
+
+        <div class="datos-vehiculo">
+            <label>🚙 Placas: <input type="text" id="placasBasica" placeholder="ABC-1234"></label>
+            <label>🚘 Modelo: <input type="text" id="modeloBasica" placeholder="Marca y modelo"></label>
+            <label>👤 Cliente: <input type="text" id="clienteBasica" placeholder="Nombre"></label>
+            <label>📏 KM: <input type="text" id="kmBasica" placeholder="Kilometraje"></label>
+            <label>👨‍🔧 Técnico:
+                <select id="tecnicoBasica">
+                    <option value="Josué">Josué</option>
+                    <option value="Mau">Mau</option>
+                </select>
+            </label>
+        </div>
+
+        <table id="tablaBasica">
+            <thead>
+                <tr><th>Punto a inspeccionar</th><th>Estado</th><th>Medición / Comentario</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1. Escaneo básico de códigos con scanner Launch o Maxisys</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin códigos"></td></tr>
+                <tr><td>2. Presión y estado de neumáticos</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: 32 PSI"></td></tr>
+                <tr><td>3. Nivel de líquido de frenos</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: MAX"></td></tr>
+                <tr><td>4. Revisión de luces y señales</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Funcionando"></td></tr>
+                <tr><td>5. Revisión visual de frenos delanteros</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: 8 mm"></td></tr>
+                <tr><td>6. Bocina y limpiaparabrisas</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: OK"></td></tr>
+            </tbody>
+        </table>
+
+        <div class="comentarios-finales">
+            <label>📝 Comentarios y recomendaciones:</label>
+            <textarea id="comentariosBasica" placeholder="Ej: Sin observaciones graves..."></textarea>
+        </div>
+
+        <div class="footer">
+            <div><strong>Fecha:</strong> <span id="fechaBasica"></span></div>
+            <div><strong>Técnico:</strong> <span id="firmaTecnicoBasica">Josué</span></div>
+            <div><strong>OnWheelsPro</strong></div>
+        </div>
+
+        <div class="botones">
+            <button class="btn btn-pdf" onclick="window.print()">🖨️ Imprimir / PDF</button>
+            <button class="btn btn-reset" onclick="resetearInspeccion('basica')">🔄 Reiniciar</button>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 2: INTERMEDIA (16 PUNTOS) ==================== -->
+    <div id="tab-intermedia" class="tab-contenido">
+        <div class="header">
+            <h1>🔧 INSPECCIÓN INTERMEDIA</h1>
+            <div class="logo">🛠️ OnWheelsPro</div>
+        </div>
+
+        <div class="datos-vehiculo">
+            <label>🚙 Placas: <input type="text" id="placasIntermedia" placeholder="ABC-1234"></label>
+            <label>🚘 Modelo: <input type="text" id="modeloIntermedia" placeholder="Marca y modelo"></label>
+            <label>👤 Cliente: <input type="text" id="clienteIntermedia" placeholder="Nombre"></label>
+            <label>📏 KM: <input type="text" id="kmIntermedia" placeholder="Kilometraje"></label>
+            <label>👨‍🔧 Técnico:
+                <select id="tecnicoIntermedia">
+                    <option value="Josué">Josué</option>
+                    <option value="Mau">Mau</option>
+                </select>
+            </label>
+        </div>
+
+        <table id="tablaIntermedia">
+            <thead>
+                <tr><th>Punto a inspeccionar</th><th>Estado</th><th>Medición / Comentario</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1. Escaneo básico de códigos con scanner Launch o Maxisys</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin códigos"></td></tr>
+                <tr><td>2. Presión y estado de neumáticos</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: 32 PSI"></td></tr>
+                <tr><td>3. Nivel de líquido de frenos</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: MAX"></td></tr>
+                <tr><td>4. Revisión de luces y señales</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Funcionando"></td></tr>
+                <tr><td>5. Revisión visual de frenos delanteros</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: 8 mm"></td></tr>
+                <tr><td>6. Bocina y limpiaparabrisas</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: OK"></td></tr>
+                <tr><td>7. Revisión de frenos traseros</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: 6 mm"></td></tr>
+                <tr><td>8. Suspensión y dirección</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin juego"></td></tr>
+                <tr><td>9. Estado de amortiguadores</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin fuga"></td></tr>
+                <tr><td>10. Refrigerante y fluidos generales</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Niveles OK"></td></tr>
+                <tr><td>11. Batería y alternador</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: 12.6V / 14.2V"></td></tr>
+                <tr><td>12. Rótulas y terminales</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin holgura"></td></tr>
+                <tr><td>13. Profundidad de rodadura</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: 5 mm"></td></tr>
+                <tr><td>14. Filtro de aire</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Limpio"></td></tr>
+                <tr><td>15. Correas visibles</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin grietas"></td></tr>
+                <tr><td>16. Parabrisas y espejos</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin daños"></td></tr>
+            </tbody>
+        </table>
+
+        <div class="comentarios-finales">
+            <label>📝 Comentarios y recomendaciones:</label>
+            <textarea id="comentariosIntermedia" placeholder="Ej: Se recomienda cambio de filtro de aire..."></textarea>
+        </div>
+
+        <div class="footer">
+            <div><strong>Fecha:</strong> <span id="fechaIntermedia"></span></div>
+            <div><strong>Técnico:</strong> <span id="firmaTecnicoIntermedia">Josué</span></div>
+            <div><strong>OnWheelsPro</strong></div>
+        </div>
+
+        <div class="botones">
+            <button class="btn btn-pdf" onclick="window.print()">🖨️ Imprimir / PDF</button>
+            <button class="btn btn-reset" onclick="resetearInspeccion('intermedia')">🔄 Reiniciar</button>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 3: COMPLETA (27 PUNTOS) ==================== -->
+    <div id="tab-completa" class="tab-contenido">
+        <div class="header">
+            <h1>🧰 INSPECCIÓN COMPLETA</h1>
+            <div class="logo">🛠️ OnWheelsPro</div>
+        </div>
+
+        <div class="datos-vehiculo">
+            <label>🚙 Placas: <input type="text" id="placasCompleta" placeholder="ABC-1234"></label>
+            <label>🚘 Modelo: <input type="text" id="modeloCompleta" placeholder="Marca y modelo"></label>
+            <label>👤 Cliente: <input type="text" id="clienteCompleta" placeholder="Nombre"></label>
+            <label>📏 KM: <input type="text" id="kmCompleta" placeholder="Kilometraje"></label>
+            <label>👨‍🔧 Técnico:
+                <select id="tecnicoCompleta">
+                    <option value="Josué">Josué</option>
+                    <option value="Mau">Mau</option>
+                </select>
+            </label>
+        </div>
+
+        <table id="tablaCompleta">
+            <thead>
+                <tr><th>Punto a inspeccionar</th><th>Estado</th><th>Medición / Comentario</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1. Escaneo básico de códigos con scanner Launch o Autel Maxisys</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin códigos"></td></tr>
+                <tr><td>2. Presión y estado de neumáticos</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: 32 PSI"></td></tr>
+                <tr><td>3. Nivel de líquido de frenos</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: MAX"></td></tr>
+                <tr><td>4. Revisión de luces y señales</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Funcionando"></td></tr>
+                <tr><td>5. Revisión visual de frenos delanteros</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: 8 mm"></td></tr>
+                <tr><td>6. Bocina y limpiaparabrisas</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: OK"></td></tr>
+                <tr><td>7. Revisión de frenos traseros</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: 6 mm"></td></tr>
+                <tr><td>8. Suspensión y dirección</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin juego"></td></tr>
+                <tr><td>9. Estado de amortiguadores</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin fuga"></td></tr>
+                <tr><td>10. Refrigerante y fluidos generales</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Niveles OK"></td></tr>
+                <tr><td>11. Batería y alternador</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: 12.6V / 14.2V"></td></tr>
+                <tr><td>12. Rótulas y terminales</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin holgura"></td></tr>
+                <tr><td>13. Profundidad de rodadura</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: 5 mm"></td></tr>
+                <tr><td>14. Filtro de aire</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Limpio"></td></tr>
+                <tr><td>15. Correas visibles</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin grietas"></td></tr>
+                <tr><td>16. Parabrisas y espejos</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin daños"></td></tr>
+                <tr><td>17. Sistema de refrigeración completo</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin fugas"></td></tr>
+                <tr><td>18. Correa de distribución y banda serpentina</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: 60,000 km"></td></tr>
+                <tr><td>19. Líneas de freno y embrague</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin fugas"></td></tr>
+                <tr><td>20. Fusibles y cableado visible</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: OK"></td></tr>
+                <tr><td>21. Escape y soportes</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin fugas"></td></tr>
+                <tr><td>22. Fugas de motor</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin fugas"></td></tr>
+                <tr><td>23. Mangueras y sensores</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: OK"></td></tr>
+                <tr><td>24. Nivel de aceite de motor</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: 3/4"></td></tr>
+                <tr><td>25. Dirección hidráulica</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Nivel OK"></td></tr>
+                <tr><td>26. Estado de clutch (si aplica)</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: OK / N/A"></td></tr>
+                <tr><td>27. Prueba de ruta básica</td><td class="semaforo-td"></td><td><input type="text" placeholder="Ej: Sin ruidos"></td></tr>
+            </tbody>
+        </table>
+
+        <div class="comentarios-finales">
+            <label>📝 Comentarios y recomendaciones:</label>
+            <textarea id="comentariosCompleta" placeholder="Ej: Encontramos las balatas traseras con 2 mm, se recomienda cambio urgente..."></textarea>
+        </div>
+
+        <div class="footer">
+            <div><strong>Fecha:</strong> <span id="fechaCompleta"></span></div>
+            <div><strong>Técnico:</strong> <span id="firmaTecnicoCompleta">Josué</span></div>
+            <div><strong>OnWheelsPro</strong></div>
+        </div>
+
+        <div class="botones">
+            <button class="btn btn-pdf" onclick="window.print()">🖨️ Imprimir / PDF</button>
+            <button class="btn btn-reset" onclick="resetearInspeccion('completa')">🔄 Reiniciar</button>
+        </div>
+    </div>
+
+    <script>
+        function inicializarSemaforos() {
+            document.querySelectorAll('.semaforo-td').forEach(td => {
+                if (td.querySelector('.semaforo')) return;
+                const semaforo = document.createElement('div');
+                semaforo.className = 'semaforo';
+                ['verde', 'amarillo', 'rojo'].forEach(color => {
+                    const btn = document.createElement('button');
+                    btn.className = 'semaforo-btn ' + color;
+                    btn.textContent = color === 'verde' ? '🟢' : color === 'amarillo' ? '🟡' : '🔴';
+                    btn.title = color === 'verde' ? 'Bien' : color === 'amarillo' ? 'Regular' : 'Mal';
+                    btn.onclick = function() { seleccionar(btn, color); };
+                    semaforo.appendChild(btn);
+                });
+                td.appendChild(semaforo);
+            });
+        }
+
+        function seleccionar(btn, color) {
+            btn.parentElement.querySelectorAll('.semaforo-btn').forEach(b => b.classList.remove('seleccionado'));
+            btn.classList.add('seleccionado');
+            guardarTodo();
+        }
+
+        function actualizarFechas() {
+            const fecha = new Date().toLocaleDateString('es-MX', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            ['Basica', 'Intermedia', 'Completa'].forEach(t => {
+                const el = document.getElementById('fecha' + t);
+                if (el) el.textContent = fecha;
+            });
+        }
+
+        function cambiarTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activo'));
+            document.querySelectorAll('.tab-contenido').forEach(c => c.classList.remove('activo'));
+            const mapa = { 'basica': 0, 'intermedia': 1, 'completa': 2 };
+            document.querySelectorAll('.tab-btn')[mapa[tab]].classList.add('activo');
+            document.getElementById('tab-' + tab).classList.add('activo');
+            actualizarFechas();
+        }
+
+        function guardarTodo() {
+            const tabs = ['basica', 'intermedia', 'completa'];
+            const datos = {};
+            tabs.forEach(tab => {
+                const prefijo = tab === 'basica' ? 'Basica' : (tab === 'intermedia' ? 'Intermedia' : 'Completa');
+                datos[tab] = {
+                    placas: document.getElementById('placas' + prefijo)?.value || '',
+                    modelo: document.getElementById('modelo' + prefijo)?.value || '',
+                    cliente: document.getElementById('cliente' + prefijo)?.value || '',
+                    km: document.getElementById('km' + prefijo)?.value || '',
+                    tecnico: document.getElementById('tecnico' + prefijo)?.value || 'Josué',
+                    comentarios: document.getElementById('comentarios' + prefijo)?.value || '',
+                    semaforos: [],
+                    mediciones: []
+                };
+                const tabla = document.getElementById('tabla' + prefijo);
+                if (tabla) {
+                    tabla.querySelectorAll('.semaforo-td').forEach(td => {
+                        const sel = td.querySelector('.semaforo-btn.seleccionado');
+                        datos[tab].semaforos.push(sel ? (sel.classList.contains('verde') ? 'verde' : sel.classList.contains('amarillo') ? 'amarillo' : 'rojo') : '');
+                    });
+                    tabla.querySelectorAll('input[type="text"]').forEach(input => {
+                        datos[tab].mediciones.push(input.value);
+                    });
+                }
+            });
+            localStorage.setItem('inspeccionOnWheelsPro', JSON.stringify(datos));
+            // Actualizar firma de técnico en footer
+            ['Basica', 'Intermedia', 'Completa'].forEach(prefijo => {
+                const select = document.getElementById('tecnico' + prefijo);
+                const firma = document.getElementById('firmaTecnico' + prefijo);
+                if (select && firma) firma.textContent = select.value;
+            });
+        }
+
+        function cargarTodo() {
+            const guardado = localStorage.getItem('inspeccionOnWheelsPro');
+            if (!guardado) return;
+            const datos = JSON.parse(guardado);
+            ['basica', 'intermedia', 'completa'].forEach(tab => {
+                if (!datos[tab]) return;
+                const d = datos[tab];
+                const prefijo = tab === 'basica' ? 'Basica' : (tab === 'intermedia' ? 'Intermedia' : 'Completa');
+                ['placas', 'modelo', 'cliente', 'km'].forEach(campo => {
+                    const el = document.getElementById(campo + prefijo);
+                    if (el) el.value = d[campo] || '';
+                });
+                const tecnico = document.getElementById('tecnico' + prefijo);
+                if (tecnico) tecnico.value = d.tecnico || 'Josué';
+                const comentarios = document.getElementById('comentarios' + prefijo);
+                if (comentarios) comentarios.value = d.comentarios || '';
+                const tabla = document.getElementById('tabla' + prefijo);
+                if (tabla) {
+                    const semaforosTd = tabla.querySelectorAll('.semaforo-td');
+                    d.semaforos.forEach((color, i) => {
+                        if (color && semaforosTd[i]) {
+                            const btn = semaforosTd[i].querySelector('.semaforo-btn.' + color);
+                            if (btn) btn.classList.add('seleccionado');
+                        }
+                    });
+                    const inputs = tabla.querySelectorAll('input[type="text"]');
+                    d.mediciones.forEach((valor, i) => {
+                        if (inputs[i]) inputs[i].value = valor;
+                    });
+                }
+                const firma = document.getElementById('firmaTecnico' + prefijo);
+                if (firma) firma.textContent = d.tecnico || 'Josué';
+            });
+        }
+
+        function resetearInspeccion(tab) {
+            if (confirm('¿Reiniciar esta hoja de inspección? Se borrarán todos los datos.')) {
+                const prefijo = tab === 'basica' ? 'Basica' : (tab === 'intermedia' ? 'Intermedia' : 'Completa');
+                ['placas', 'modelo', 'cliente', 'km'].forEach(c => {
+                    document.getElementById(c + prefijo).value = '';
+                });
+                document.getElementById('tecnico' + prefijo).value = 'Josué';
+                document.getElementById('comentarios' + prefijo).value = '';
+                const tabla = document.getElementById('tabla' + prefijo);
+                if (tabla) {
+                    tabla.querySelectorAll('.semaforo-btn').forEach(b => b.classList.remove('seleccionado'));
+                    tabla.querySelectorAll('input[type="text"]').forEach(i => i.value = '');
+                }
+                guardarTodo();
+            }
+        }
+
+        document.addEventListener('change', guardarTodo);
+        document.addEventListener('input', guardarTodo);
+
+        window.onload = function() {
+            inicializarSemaforos();
+            actualizarFechas();
+            cargarTodo();
+        };
+    </script>
+
+</body>
+</html>
